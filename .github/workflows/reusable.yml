@@ -7,12 +7,18 @@ on:
         description: Name of the artifact to download
         required: true
         type: string
+    outputs:
+      result:
+        description: Deployment result
+        value: ${{ jobs.deploy.outputs.outcome }}
     # secrets:
       # some-secret:
         # required: true
 
 jobs:
   deploy:
+    outputs:
+     outcome: ${{ steps.set-result.outputs.step-result }}
     runs-on: ubuntu-latest
 
     steps:
@@ -26,3 +32,6 @@ jobs:
 
       - name: Deploy
         run: echo "Deploying application..."
+      - name: Set result
+        id: set-result
+        run: echo "step-result=success" >> "$GITHUB_OUTPUT"
